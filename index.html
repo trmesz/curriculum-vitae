@@ -469,6 +469,7 @@
             }
 
             .download-btn,
+            .discover-link,
             .pdf-generating .download-btn {
                 display: none;
             }
@@ -565,6 +566,63 @@
         body.dark #darkModeBtn {
             background: #f5f5f5;
             color: #172033;
+        }
+
+        /* Lien discret (visible par tous) vers la version découverte */
+        .discover-link {
+            display: block;
+            width: max-content;
+            max-width: 100%;
+            margin: 14px auto 0;
+            color: var(--muted);
+            font-size: 0.78rem;
+            text-decoration: none;
+            opacity: 0.85;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, opacity 0.2s, border-color 0.2s;
+        }
+
+        .discover-link:hover,
+        .discover-link:focus-visible {
+            color: var(--accent);
+            opacity: 1;
+            border-bottom-color: currentColor;
+            outline: none;
+        }
+
+        .pdf-mode .discover-link {
+            display: none !important;
+        }
+
+        /* Mobile : boutons fixes opaques et alignés, titre dégagé, pied de page équilibré */
+        @media (max-width: 760px) {
+            .back-button,
+            #darkModeBtn {
+                top: 14px;
+            }
+
+            .back-button {
+                left: 14px;
+                display: inline-flex;
+                align-items: center;
+                height: 45px;
+                padding: 0 16px;
+                background:
+                    linear-gradient(rgba(184, 139, 208, 0.1), rgba(184, 139, 208, 0.1)),
+                    var(--white);
+            }
+
+            #darkModeBtn {
+                right: 14px;
+            }
+
+            header {
+                padding-top: 76px;
+            }
+
+            footer {
+                text-wrap: balance;
+            }
         }
 
         @media print {
@@ -740,6 +798,10 @@
 
             <a class="download-btn" href="#" id="download-pdf">
                 Télécharger le CV en PDF
+            </a>
+
+            <a class="discover-link" href="https://cv.meszaros.fr/decouverte/">
+                Découvrir la version interactive →
             </a>
         </footer>
 
