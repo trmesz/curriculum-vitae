@@ -1,4 +1,19 @@
-<!DOCTYPE html>
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -73,12 +88,12 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 .bub.hl{border-color:var(--ac);color:var(--ac2);box-shadow:0 0 10px rgba(184,139,208,.18)}
 @keyframes bob{50%{translate:0 -9px}}
 .end{min-height:80vh;display:grid;place-content:center;justify-items:center;gap:1.4rem;text-align:center;padding:10vh 6vw calc(4vh + 64px)}
-.end a{text-decoration:none;transition:color .25s,background .25s,box-shadow .25s}
+.end a{text-decoration:none;transition:color .25s,text-decoration-color .25s,background .25s,box-shadow .25s}
 .mail{color:var(--ac2);font:600 clamp(1.5rem,5vw,3rem) var(--f);letter-spacing:-.02em;border-bottom:1px solid var(--ac)}
 .tel{color:var(--mut);font:500 clamp(1.1rem,3vw,1.7rem) var(--f)}
 .mail:hover{color:var(--ac)}
-.papier{margin-top:1.4rem;padding:14px 32px;color:var(--ac2);font:500 1rem var(--f);letter-spacing:.02em;border:1px solid var(--ac);border-radius:10px;background:rgba(184,139,208,.05);box-shadow:0 0 12px rgba(184,139,208,.12)}
-.papier:hover{background:rgba(184,139,208,.12);box-shadow:0 0 18px rgba(184,139,208,.16)}
+.papier{margin-top:.2rem;padding:.85rem .5rem;color:var(--mut);font:400 .85rem var(--f);text-decoration:none;text-underline-offset:.25em}
+.papier:hover,.papier:focus-visible{color:var(--ac);text-decoration:underline;text-decoration-color:currentColor}
 .foot{margin-top:2.5rem;color:var(--mut);font-size:.85rem}
 .top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;width:44px;height:44px;display:grid;place-items:center;padding:0;color:var(--ac2);border:1px solid var(--ac);border-radius:10px;background:rgba(8,7,10,.55);backdrop-filter:blur(6px);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px) scale(.92);transition:opacity .4s,transform .4s,background .25s,box-shadow .25s}
 .top.show{opacity:1;pointer-events:auto;transform:none}
@@ -91,9 +106,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 .cue{height:44px;margin-top:1.6rem}
 .lang{grid-template-columns:1fr;gap:.4rem}.lang+.lang{margin-top:.8rem}.meter span,.native{height:28px}
 .paper{right:12px;padding:0 .8rem;font-size:.78rem}.back{left:12px}}
-@media(prefers-reduced-motion:reduce){
-.scroller{height:auto}.stage{position:static;height:auto}.scene{position:relative;inset:auto;padding:12vh var(--pad);transition:none}
-.r,.meter span{transition:none}.frame{display:none}.cue{animation:none}.hero{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scroller{height:auto}.stage{position:static;height:auto}.scene{position:relative;inset:auto;padding:12vh var(--pad);transition:none}.r,.meter span{transition:none}.frame{display:none}.cue{animation:none}.hero{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -104,12 +117,10 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 </defs></svg>
 <a class="back" href="https://meszaros.fr" aria-label="Retour au site">←</a>
 <a class="paper" href="https://cv.meszaros.fr" title="Retourner à la version papier du CV (cv.meszaros.fr)">Version papier</a>
-
 <header class="hero">
 <h1><span><b>Tristan</b></span><span><b>Meszaros</b></span></h1>
 <p>Volontaire, ponctuel et soucieux de bien faire, je suis motivé à travailler, à développer mes compétences et à acquérir de nouvelles connaissances.</p>
 </header>
-
 <section class="formation"><div class="in">
 <h2 class="r">Formation</h2>
 <div class="fan">
@@ -119,28 +130,20 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 </div>
 <div class="cue r" style="--i:4"></div>
 </div></section>
-
 <section class="scroller" id="xp"><div class="stage">
 <div class="frame"><div class="count"><span></span><i></i></div>
-<div class="bubs" aria-hidden="true">
-<div class="bub" data-k="espagnol" style="--dl:-5s"><b>Espagnol</b><i>B1</i></div>
-<div class="bub" data-k="français" style="--dl:-1s"><b>Français</b><i>langue maternelle</i></div>
-<div class="bub" data-k="anglais" style="--dl:-3s"><b>Anglais</b><i>C2</i></div>
-</div></div>
+</div>
 </div></section>
-
 <section class="scroller" id="profil"><div class="stage">
 <div class="frame"><div class="count"><span></span><i></i></div></div>
-
 <div class="scene" data-t="Langues"><div class="in">
 <h2 class="r">Langues</h2>
 <div class="lang r" style="--i:1"><strong>Français</strong><div class="native">Langue maternelle</div></div>
 <div class="lang r" style="--i:2"><strong>Anglais<em>C2</em></strong><div class="meter" data-f="6"></div></div>
 <div class="lang r" style="--i:3"><strong>Espagnol<em>B1</em></strong><div class="meter" data-f="3"></div></div>
 </div></div>
-
-<div class="scene" data-t="Centres d’intérêt"><div class="in">
-<h2 class="r">Centres d’intérêt</h2>
+<div class="scene" data-t="Centres d'intérêt"><div class="in">
+<h2 class="r">Centres d'intérêt</h2>
 <div class="words">
 <div class="w r" style="--i:1">Informatique<small>HTML · CSS · JavaScript</small></div>
 <div class="w r" style="--i:2">Anglais</div>
@@ -149,66 +152,26 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 </div>
 </div></div>
 </div></section>
-
 <footer class="end">
 <a class="mail r" style="--i:0" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a>
 <a class="tel r" style="--i:1" href="tel:+33781992503">+33 7 81 99 25 03</a>
-<a class="papier r" style="--i:2" href="https://cv.meszaros.fr">Retourner à la version papier du CV</a>
+<a class="papier r" style="--i:2" href="https://cv.meszaros.fr">Retourner à la version papier du CV →</a>
 <p class="foot r" style="--i:3">CV à jour disponible sur cv.meszaros.fr - Tristan Meszaros</p>
 </footer>
-
 <button class="top" id="top" type="button" aria-label="Remonter en haut de la page" title="Remonter en haut"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-
 <script>
-const XP=[
-["Agent logistique","IKEA","sept. 2026 – oct. 2026","2026",["Organisation, rangement, réapprovisionnement du stock des rayons.","Conseil et accompagnement de la clientèle, sur l’utilisation et la localisation des articles, usage occasionnel de l'anglais."]],
-["Téléconseiller","TESSI — centre de relation client","févr. 2025 – sept. 2025","2025",["Traitement d'une campagne d'appels entrants pour le client ANTAI.","Contribution à la campagne d'appels sortants pour le client Eau de Paris et utilisation occasionnelle de l'anglais."]],
-["Agent d'accueil","Le Met' — réseau de transport en commun","sept. 2023 – sept. 2024","2023",["Vente et présentation des différents services et produits en fonction des besoins des usagers.","Gestion des commandes en ligne et utilisation quotidienne de l'anglais."]],
-["Assistant son","Tournage du film <em>Annexions</em>","févr. 2023 – mars 2023","2023",["Prise de son aux côtés d'un ingénieur du son professionnel polonais dans le cadre d'un film Erasmus+ diffusé en ciné-concert.","Utilisation quotidienne de l'anglais."]],
-["Technicien / réalisateur en radio","RCF Jerico Moselle — Radio · Service civique","sept. 2022 – juin 2023","2022",["Réalisation d'enregistrements d'émissions en studio ou à l'extérieur avec du matériel portable.","Montage des émissions afin de les programmer pour leur diffusion."]]];
+const XP=[["Agent logistique","IKEA","sept. 2026 – oct. 2026","2026",["Organisation, rangement, réapprovisionnement du stock des rayons.","Conseil et accompagnement de la clientèle, sur l'utilisation et la localisation des articles, usage occasionnel de l'anglais."]],["Téléconseiller","TESSI — centre de relation client","févr. 2025 – sept. 2025","2025",["Traitement d'une campagne d'appels entrants pour le client ANTAI.","Contribution à la campagne d'appels sortants pour le client Eau de Paris et utilisation occasionnelle de l'anglais."]],["Agent d'accueil","Le Met' — réseau de transport en commun","sept. 2023 – sept. 2024","2023",["Vente et présentation des différents services et produits en fonction des besoins des usagers.","Gestion des commandes en ligne et utilisation quotidienne de l'anglais."]],["Assistant son","Tournage du film Annexions","févr. 2023 – mars 2023","2023",["Prise de son aux côtés d'un ingénieur du son professionnel polonais dans le cadre d'un film Erasmus+ diffusé en ciné-concert.","Utilisation quotidienne de l'anglais."]],["Technicien / réalisateur en radio","RCF Jerico Moselle — Radio · Service civique","sept. 2022 – juin 2023","2022",["Réalisation d'enregistrements d'émissions en studio ou à l'extérieur avec du matériel portable.","Montage des émissions afin de les programmer pour leur diffusion."]]];
 const xs=document.querySelector("#xp .stage");
-XP.forEach(([t,o,d,y,l])=>xs.insertAdjacentHTML("beforeend",
-`<div class="scene" data-t="Expériences"><div class="ghost">${y}</div><div class="in"><p class="when r" style="--i:0">${d}</p><h2 class="r" style="--i:1">${t}</h2><p class="org r" style="--i:2">${o}</p><ul>${l.map((x,j)=>`<li class="r" style="--i:${3+j}">${x}</li>`).join("")}</ul></div></div>`));
+XP.forEach(([t,o,d,y,l])=>xs.insertAdjacentHTML("beforeend",`<div class="scene" data-t="Expériences"><div class="ghost">${y}</div><div class="in"><p class="when r" style="--i:0">${d}</p><h2 class="r" style="--i:1">${t}</h2><p class="org r" style="--i:2">${o}</p><ul>${l.map((x,j)=>`<li class="r" style="--i:${3+j}">${x}</li>`).join("")}</ul></div></div>`));
 document.querySelectorAll(".meter").forEach(m=>{m.innerHTML=["A1","A2","B1","B2","C1","C2"].map((l,k)=>`<span class="${k<+m.dataset.f?"f":""}" style="--k:${k}">${l}</span>`).join("")});
 if(top!==self)document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
-
 const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sc=[...document.querySelectorAll(".scroller")],hero=document.querySelector(".hero"),bar=document.getElementById("bar"),end=document.querySelector(".end"),fm=document.querySelector(".formation");
 sc.forEach(el=>el.style.setProperty("--n",el.querySelectorAll(".scene").length));
-// Bulles de langues sur un anneau : [entrée, sortie] en progression des expériences (Espagnol seulement au début)
 const E=.05,T=[[null,.14],[.14,.59],[.59,null]],ease=t=>t*t*(3-2*t);
-function ring(el,p){
-  const R=innerWidth>900?70:32;
-  el.querySelectorAll(".bub").forEach((b,k)=>{
-    const [i,o]=T[k];let a=0;
-    if(i!==null&&p<i+E)a=p<i?-120:-120*(1-ease((p-i)/E));
-    else if(o!==null&&p>o-E)a=p>=o?120:120*ease((p-o+E)/E);
-    const r=a*Math.PI/180,z=Math.cos(r);
-    b.style.setProperty("--ry",-Math.sin(r)*R+"px");
-    b.style.setProperty("--rs",.75+.25*z);
-    b.style.setProperty("--ro",Math.max(0,Math.min(1,z/.4)));
-  });
-}
-function upd(){
-  const H=innerHeight,y=scrollY;
-  bar.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-H)})`;
-  hero.style.setProperty("--h",Math.min(1,y/(H*.7)));
-  if(red)return;
-  sc.forEach(el=>{
-    const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-H)));
-    const S=el.querySelectorAll(".scene"),i=Math.min(S.length-1,Math.floor(p*S.length)),vis=r.top<H*.5&&r.bottom>H*.5;
-    S.forEach((s,k)=>{s.classList.toggle("on",vis&&k===i);s.classList.toggle("past",k<i);s.style.setProperty("--lp",k===i?p*S.length-i:0)});
-    el.style.setProperty("--p",p);
-    el.classList.toggle("vis",vis);
-    ring(el,p);
-    el.querySelectorAll(".bub").forEach(b=>b.classList.toggle("hl",S[i].textContent.toLowerCase().includes(b.dataset.k)));
-    el.querySelector(".count span").textContent=`${S[i].dataset.t}  ${String(i+1).padStart(2,"0")} / ${String(S.length).padStart(2,"0")}`;
-  });
-}
-if(red)document.querySelectorAll(".scene,.formation,.end").forEach(s=>s.classList.add("on"));
-else{const mk=t=>new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("on",x.isIntersecting)),{threshold:t});
-mk(.4).observe(end);setTimeout(()=>mk(.01).observe(fm),1300)}
-// Bouton « remonter » : visible une fois sur le dernier bloc (contact)
+function ring(el,p){const R=innerWidth>900?70:32;el.querySelectorAll(".bub").forEach((b,k)=>{const [i,o]=T[k];let a=0;if(i!==null&&p<i+E)a=p<i?-120:-120*(1-ease((p-i)/E));else if(o!==null&&p>o-E)a=p>=o?120:120*ease((p-o+E)/E);const r=a*Math.PI/180,z=Math.cos(r);b.style.setProperty("--ry",-Math.sin(r)*R+"px");b.style.setProperty("--rs",.75+.25*z);b.style.setProperty("--ro",Math.max(0,Math.min(1,z/.4)));});}
+function upd(){const H=innerHeight,y=scrollY;bar.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-H)})`;hero.style.setProperty("--h",Math.min(1,y/(H*.7)));if(red)return;sc.forEach(el=>{const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-H)));const S=el.querySelectorAll(".scene"),i=Math.min(S.length-1,Math.floor(p*S.length)),vis=r.top<H*.35&&r.bottom>H*.65;S.forEach((s,k)=>{s.classList.toggle("on",vis&&k===i);s.classList.toggle("past",k<i);s.style.setProperty("--lp",k===i?p*S.length-i:0)});el.style.setProperty("--p",p);el.classList.toggle("vis",vis);ring(el,p);el.querySelectorAll(".bub").forEach(b=>b.classList.toggle("hl",S[i]&&S[i].textContent.toLowerCase().includes(b.dataset.k)));el.querySelector(".count span").textContent=`${S[i].dataset.t}  ${String(i+1).padStart(2,"0")} / ${String(S.length).padStart(2,"0")}`;});}
+if(red)document.querySelectorAll(".scene,.formation,.end").forEach(s=>s.classList.add("on"));else{const mk=t=>new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("on",x.isIntersecting)),{threshold:t});mk(.5).observe(end);setTimeout(()=>mk(.15).observe(fm),1300)}
 const topBtn=document.getElementById("top");
 new IntersectionObserver(e=>e.forEach(x=>topBtn.classList.toggle("show",x.isIntersecting)),{threshold:.15}).observe(end);
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:red?"auto":"smooth"}));
@@ -216,3 +179,10 @@ addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd
 </script>
 </body>
 </html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
