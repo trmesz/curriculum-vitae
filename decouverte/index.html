@@ -6,7 +6,7 @@
                             <meta name="viewport" content="width=device-width, initial-scale=1.0">
 							<style>
 								body {
-									background-color: white; /* Ensure the iframe has a white background */
+									background-color: white;
 								}
 
 								
@@ -128,8 +128,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 <div class="card r" style="--i:2;--rot:2deg"><b>LLCE Anglais</b></div>
 <div class="card r" style="--i:3;--rot:5deg"><b>Cinéma-audiovisuel</b></div>
 </div>
-<div class="cue r" style="--i:4"></div>
-</div></section>
+<div class="cue r"></div></div></section>
 <section class="scroller" id="xp"><div class="stage">
 <div class="frame"><div class="count"><span></span><i></i></div>
 </div>
@@ -141,7 +140,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 <div class="lang r" style="--i:1"><strong>Français</strong><div class="native">Langue maternelle</div></div>
 <div class="lang r" style="--i:2"><strong>Anglais<em>C2</em></strong><div class="meter" data-f="6"></div></div>
 <div class="lang r" style="--i:3"><strong>Espagnol<em>B1</em></strong><div class="meter" data-f="3"></div></div>
-</div></div>
+</div><div class="cue r"></div></div>
 <div class="scene" data-t="Centres d'intérêt"><div class="in">
 <h2 class="r">Centres d'intérêt</h2>
 <div class="words">
@@ -150,7 +149,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 <div class="w r" style="--i:3">Audiovisuel</div>
 <div class="w r" style="--i:4">Musique</div>
 </div>
-</div></div>
+</div><div class="cue r"></div></div>
 </div></section>
 <footer class="end">
 <a class="mail r" style="--i:0" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a>
@@ -162,7 +161,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 <script>
 const XP=[["Agent logistique","IKEA","sept. 2026 – oct. 2026","2026",["Organisation, rangement, réapprovisionnement du stock des rayons.","Conseil et accompagnement de la clientèle, sur l'utilisation et la localisation des articles, usage occasionnel de l'anglais."]],["Téléconseiller","TESSI — centre de relation client","févr. 2025 – sept. 2025","2025",["Traitement d'une campagne d'appels entrants pour le client ANTAI.","Contribution à la campagne d'appels sortants pour le client Eau de Paris et utilisation occasionnelle de l'anglais."]],["Agent d'accueil","Le Met' — réseau de transport en commun","sept. 2023 – sept. 2024","2023",["Vente et présentation des différents services et produits en fonction des besoins des usagers.","Gestion des commandes en ligne et utilisation quotidienne de l'anglais."]],["Assistant son","Tournage du film Annexions","févr. 2023 – mars 2023","2023",["Prise de son aux côtés d'un ingénieur du son professionnel polonais dans le cadre d'un film Erasmus+ diffusé en ciné-concert.","Utilisation quotidienne de l'anglais."]],["Technicien / réalisateur en radio","RCF Jerico Moselle — Radio · Service civique","sept. 2022 – juin 2023","2022",["Réalisation d'enregistrements d'émissions en studio ou à l'extérieur avec du matériel portable.","Montage des émissions afin de les programmer pour leur diffusion."]]];
 const xs=document.querySelector("#xp .stage");
-XP.forEach(([t,o,d,y,l])=>xs.insertAdjacentHTML("beforeend",`<div class="scene" data-t="Expériences"><div class="ghost">${y}</div><div class="in"><p class="when r" style="--i:0">${d}</p><h2 class="r" style="--i:1">${t}</h2><p class="org r" style="--i:2">${o}</p><ul>${l.map((x,j)=>`<li class="r" style="--i:${3+j}">${x}</li>`).join("")}</ul></div></div>`));
+XP.forEach(([t,o,d,y,l])=>xs.insertAdjacentHTML("beforeend",`<div class="scene" data-t="Expériences"><div class="ghost">${y}</div><div class="in"><p class="when r" style="--i:0">${d}</p><h2 class="r" style="--i:1">${t}</h2><p class="org r" style="--i:2">${o}</p><ul>${l.map((x,j)=>`<li class="r" style="--i:${3+j}">${x}</li>`).join("")}</ul></div><div class="cue r"></div></div>`));
 document.querySelectorAll(".meter").forEach(m=>{m.innerHTML=["A1","A2","B1","B2","C1","C2"].map((l,k)=>`<span class="${k<+m.dataset.f?"f":""}" style="--k:${k}">${l}</span>`).join("")});
 if(top!==self)document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
 const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
