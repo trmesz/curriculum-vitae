@@ -1,19 +1,4 @@
-
-                        <!DOCTYPE html>
-                        <html lang="en">
-                        <head>
-                            <meta charset="UTF-8">
-                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-							<style>
-								body {
-									background-color: white;
-								}
-
-								
-							</style>
-                        </head>
-                        <body>
-                            <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -28,10 +13,79 @@
 html{background:var(--bg)}
 body{background:radial-gradient(circle at 50% 30%,#1b1325 0%,#0d0b10 45%,#08070a 100%) fixed;color:var(--fg);font:400 1.05rem/1.6 var(--b);overflow-x:hidden}
 #bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:50;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--ac),var(--ac2))}
-.back,.paper{position:fixed;top:calc(18px + var(--top));z-index:50;height:42px;display:inline-flex;align-items:center;justify-content:center;color:var(--ac);text-decoration:none;border:1px solid var(--ac);border-radius:10px;background:rgba(8,7,10,.55);backdrop-filter:blur(6px);transition:background .25s,transform .25s}
-.back{left:18px;width:42px}
-.paper{right:18px;padding:0 1rem;font:500 .85rem var(--f);letter-spacing:.02em;color:var(--ac2)}
-.back:hover,.paper:hover{background:rgba(184,139,208,.14);transform:translateY(-2px)}
+.mz-back {
+  position: fixed; z-index: 25;
+  left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top));
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  padding: 6px 14px 6px 10px; border-radius: 999px; text-decoration: none;
+  font-size: 13px; font-weight: 600; font-family: "Syne", system-ui, -apple-system, sans-serif; color: #b88bd0;
+  background: rgba(184, 139, 208, 0.08); backdrop-filter: blur(6px);
+  box-shadow: 0 0 12px rgba(184, 139, 208, 0.1), inset 0 0 12px rgba(184, 139, 208, 0.03);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+
+.mz-back:hover {
+  transform: translateY(-2px);
+  background: rgba(184, 139, 208, 0.15);
+  box-shadow:
+    0 0 18px rgba(184, 139, 208, 0.2),
+    inset 0 0 12px rgba(184, 139, 208, 0.03);
+}
+
+body.dark .mz-back {
+  color: #e8d9f0;
+  background: rgba(184, 139, 208, 0.08);
+  box-shadow:
+    0 0 12px rgba(184, 139, 208, 0.12),
+    inset 0 0 12px rgba(184, 139, 208, 0.03);
+}
+
+body.dark .mz-back:hover {
+  background: rgba(184, 139, 208, 0.15);
+  box-shadow:
+    0 0 18px rgba(184, 139, 208, 0.16),
+    inset 0 0 12px rgba(184, 139, 208, 0.03);
+}
+
+.cv-paper {
+  position: fixed; z-index: 25;
+  right: calc(12px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top));
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  padding: 6px 14px 6px 10px; border-radius: 999px; text-decoration: none;
+  font-size: 13px; font-weight: 600; font-family: "Syne", system-ui, -apple-system, sans-serif; color: #b88bd0;
+  background: rgba(184, 139, 208, 0.08); backdrop-filter: blur(6px);
+  box-shadow: 0 0 12px rgba(184, 139, 208, 0.1), inset 0 0 12px rgba(184, 139, 208, 0.03);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+
+.cv-paper:hover {
+  transform: translateY(-2px);
+  background: rgba(184, 139, 208, 0.15);
+  box-shadow:
+    0 0 18px rgba(184, 139, 208, 0.2),
+    inset 0 0 12px rgba(184, 139, 208, 0.03);
+}
+
+.cv-paper:focus-visible {
+  background: rgba(184, 139, 208, 0.15);
+  box-shadow:
+    0 0 18px rgba(184, 139, 208, 0.2),
+    inset 0 0 12px rgba(184, 139, 208, 0.03);
+  color: #e8d9f0;
+}
+
+@media (max-width: 640px) {
+  .mz-back {
+    top: calc(12px + env(safe-area-inset-top));
+  }
+  .cv-paper {
+    right: calc(12px + env(safe-area-inset-right));
+    top: calc(12px + env(safe-area-inset-top));
+  }
+}
+
 .hero{min-height:50vh;min-height:50svh;display:grid;place-content:center;text-align:center;padding:0 6vw;opacity:calc(1 - var(--h,0));transform:translateY(calc(var(--h,0)*-40px))}
 h1{font:var(--hw) clamp(3.2rem,12vw,9rem)/.95 var(--f);letter-spacing:-.04em}
 h1 span{display:block;overflow:hidden;padding-bottom:.1em}
@@ -52,8 +106,6 @@ h1 span+span b{animation-delay:.15s}
 .in{position:relative;z-index:1;width:min(var(--col),100%)}
 .frame{position:absolute;inset:0;width:min(var(--col),calc(100% - 2*var(--pad)));margin:0 auto;z-index:2;pointer-events:none}
 .count{position:absolute;left:0;bottom:26px;display:flex;align-items:center;gap:1rem;font:500 .85rem var(--f);color:var(--mut)}
-.count i{display:block;position:relative;width:90px;height:1px;background:rgba(184,139,208,.25)}
-.count i::after{content:"";position:absolute;inset:0;background:var(--ac);transform-origin:0 0;transform:scaleX(var(--p,0))}
 .ghost{position:absolute;left:50%;top:50%;white-space:nowrap;font:var(--hw) clamp(7rem,26vw,18rem)/1 var(--f);letter-spacing:-.06em;color:#fff;filter:url(#ol-soft);transform:translate(calc(-50% + (var(--lp,0) - .5)*-4vw),-50%);user-select:none;pointer-events:none}
 .when{color:var(--ac);font:500 .95rem var(--f);margin-bottom:1rem}
 h2{font:var(--hw) clamp(2rem,5vw,3.4rem)/1.05 var(--f);letter-spacing:-.03em}
@@ -92,9 +144,10 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 .mail{color:var(--ac2);font:600 clamp(1.5rem,5vw,3rem) var(--f);letter-spacing:-.02em;border-bottom:1px solid var(--ac)}
 .tel{color:var(--mut);font:500 clamp(1.1rem,3vw,1.7rem) var(--f)}
 .mail:hover{color:var(--ac)}
-.papier{margin-top:.2rem;padding:.85rem .5rem;color:var(--mut);font:400 .85rem var(--f);text-decoration:none;text-underline-offset:.25em}
-.papier:hover,.papier:focus-visible{color:var(--ac);text-decoration:underline;text-decoration-color:currentColor}
 .foot{margin-top:2.5rem;color:var(--mut);font-size:.85rem}
+.paper{display:inline-flex;align-items:center;gap:.4rem;margin-top:2.5rem;color:var(--mut);font:500 .95rem var(--f);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.paper:hover,.paper:focus-visible{color:var(--ac);text-decoration-color:currentColor}
+.paper+.foot{margin-top:-.4rem}
 .top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;width:44px;height:44px;display:grid;place-items:center;padding:0;color:var(--ac2);border:1px solid var(--ac);border-radius:10px;background:rgba(8,7,10,.55);backdrop-filter:blur(6px);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px) scale(.92);transition:opacity .4s,transform .4s,background .25s,box-shadow .25s}
 .top.show{opacity:1;pointer-events:auto;transform:none}
 .top:hover{background:rgba(184,139,208,.14);box-shadow:0 0 18px rgba(184,139,208,.16)}
@@ -104,8 +157,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 .card{max-width:none;padding:1rem}.card:first-child{grid-column:1/-1}
 .card b{font-size:1.1rem}.card small{margin-top:.3rem;font-size:.85rem}
 .cue{height:44px;margin-top:1.6rem}
-.lang{grid-template-columns:1fr;gap:.4rem}.lang+.lang{margin-top:.8rem}.meter span,.native{height:28px}
-.paper{right:12px;padding:0 .8rem;font-size:.78rem}.back{left:12px}}
+.lang{grid-template-columns:1fr;gap:.4rem}.lang+.lang{margin-top:.8rem}.meter span,.native{height:28px}}
 @media(prefers-reduced-motion:reduce){.scroller{height:auto}.stage{position:static;height:auto}.scene{position:relative;inset:auto;padding:12vh var(--pad);transition:none}.r,.meter span{transition:none}.frame{display:none}.cue{animation:none}.hero{opacity:1;transform:none}}
 </style>
 </head>
@@ -115,8 +167,8 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 <filter id="ol" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#b88bd0"/><feComposite in2="o" operator="in"/></filter>
 <filter id="ol-soft" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#b88bd0" flood-opacity=".22"/><feComposite in2="o" operator="in"/></filter>
 </defs></svg>
-<a class="back" href="https://meszaros.fr" aria-label="Retour au site">←</a>
-<a class="paper" href="https://cv.meszaros.fr" title="Retourner à la version papier du CV (cv.meszaros.fr)">Version papier</a>
+<a class="mz-back" href="https://meszaros.fr" aria-label="Retour à meszaros.fr"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><b>meszaros.fr</b></a>
+<a class="cv-paper" href="https://cv.meszaros.fr" aria-label="Retour à cv.meszaros.fr"><b>Version papier</b></a>
 <header class="hero">
 <h1><span><b>Tristan</b></span><span><b>Meszaros</b></span></h1>
 <p>Volontaire, ponctuel et soucieux de bien faire, je suis motivé à travailler, à développer mes compétences et à acquérir de nouvelles connaissances.</p>
@@ -154,7 +206,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 <footer class="end">
 <a class="mail r" style="--i:0" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a>
 <a class="tel r" style="--i:1" href="tel:+33781992503">+33 7 81 99 25 03</a>
-<a class="papier r" style="--i:2" href="https://cv.meszaros.fr">Retourner à la version papier du CV →</a>
+<a class="paper r" style="--i:2" href="https://cv.meszaros.fr">Retourner à la version papier<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <p class="foot r" style="--i:3">CV à jour disponible sur cv.meszaros.fr - Tristan Meszaros</p>
 </footer>
 <button class="top" id="top" type="button" aria-label="Remonter en haut de la page" title="Remonter en haut"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -178,10 +230,3 @@ addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd
 </script>
 </body>
 </html>
-
-							<script>
-                            	
-							</script>
-                        </body>
-                        </html>
-                    
