@@ -96,8 +96,8 @@ h1 span+span b{animation-delay:.15s}
 @keyframes up{from{transform:translateY(110%)}}
 @keyframes fade{from{opacity:0}}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.scroller{position:relative;height:calc(var(--n,5)*90vh + 100vh)}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scroller{position:relative;height:calc(var(--n,5)*90vh)}
+.stage{position:sticky;top:0;height:90vh;height:90svh;overflow:hidden}
 .scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 var(--pad);opacity:0;transform:translateY(48px);filter:blur(10px);pointer-events:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),filter .7s}
 .scene.on{opacity:1;transform:none;filter:none;pointer-events:auto}
 .scene.past{transform:translateY(-48px)}
@@ -144,6 +144,9 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 .mail{color:var(--ac2);font:600 clamp(1.5rem,5vw,3rem) var(--f);letter-spacing:-.02em;border-bottom:1px solid var(--ac)}
 .tel{color:var(--mut);font:500 clamp(1.1rem,3vw,1.7rem) var(--f)}
 .mail:hover{color:var(--ac)}
+.copy-email{font:500 .7rem var(--f);letter-spacing:.02em;color:var(--mut);border:0;background:none;cursor:default;padding:0;margin-left:.1rem;opacity:0;transition:opacity .3s}
+.copy-email.show,.copy-email:hover{opacity:1;transition:opacity .5s}
+.mail-wrap{display:flex;flex-direction:column;align-items:center;gap:.5rem;line-height:1.2}
 .foot{margin-top:2.5rem;color:var(--mut);font-size:.85rem}
 .paper{display:inline-flex;align-items:center;gap:.4rem;margin-top:2.5rem;color:var(--mut);font:500 .95rem var(--f);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
 .paper:hover,.paper:focus-visible{color:var(--ac);text-decoration-color:currentColor}
@@ -196,7 +199,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 <div class="scene" data-t="Centres d'intérêt"><div class="in">
 <h2 class="r">Centres d'intérêt</h2>
 <div class="words">
-<div class="w r" style="--i:1">Informatique<small>HTML · CSS · JavaScript</small></div>
+<div class="w r" style="--i:1">Informatique<small>HTML · CSS · JavaScript · Node.js</small></div>
 <div class="w r" style="--i:2">Anglais</div>
 <div class="w r" style="--i:3">Audiovisuel</div>
 <div class="w r" style="--i:4">Musique</div>
@@ -204,7 +207,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 </div><div class="cue r"></div></div>
 </div></section>
 <footer class="end">
-<a class="mail r" style="--i:0" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a>
+<div class="mail-wrap"><a class="mail r" style="--i:0" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a><button class="copy-email" style="--i:1" type="button">Copier email</button></div>
 <a class="tel r" style="--i:1" href="tel:+33781992503">+33 7 81 99 25 03</a>
 <a class="paper r" style="--i:2" href="https://cv.meszaros.fr">Retourner à la version papier<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <p class="foot r" style="--i:3">CV à jour disponible sur cv.meszaros.fr - Tristan Meszaros</p>
@@ -227,6 +230,14 @@ const topBtn=document.getElementById("top");
 new IntersectionObserver(e=>e.forEach(x=>topBtn.classList.toggle("show",x.isIntersecting)),{threshold:.15}).observe(end);
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:red?"auto":"smooth"}));
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+document.querySelectorAll(".copy-email").forEach(btn=>{
+  const wrap=btn.parentElement;
+  wrap.addEventListener("mouseenter",()=>btn.classList.add("show"));
+  wrap.addEventListener("mouseleave",()=>btn.classList.remove("show"));
+  btn.addEventListener("focus",()=>btn.classList.add("show"));
+  btn.addEventListener("blur",()=>btn.classList.remove("show"));
+  btn.addEventListener("click",()=>{navigator.clipboard.writeText(wrap.querySelector(".mail").textContent.trim()).then(()=>{btn.textContent="Copié";setTimeout(()=>btn.textContent="Copier",1400)})});
+});
 </script>
 </body>
 </html>
