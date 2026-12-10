@@ -104,6 +104,34 @@
             color: var(--accent);
         }
 
+        .mail {
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .mail:hover {
+            color: var(--accent);
+        }
+
+        .copy-email {
+            font-size: .7rem;
+            font-weight: 500;
+            color: var(--muted);
+            border: 0;
+            background: none;
+            cursor: default;
+            padding: 0;
+            margin-left: .1rem;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .copy-email.show,
+        .copy-email:hover {
+            opacity: 1;
+            transition: opacity .5s;
+        }
+
 
         main {
             display: grid;
@@ -687,7 +715,7 @@
             <div class="contact" aria-label="Coordonnées">
 			
 					<a href="tel:+33781992503">+33 7 81 99 25 03</a>
-					<a href="mailto:contact@meszaros.fr">contact@meszaros.fr</a>
+					<a class="mail" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a><button class="copy-email" type="button">Copier email</button>
 
             </div>
         </header>
@@ -909,6 +937,20 @@
             darkModeBtn.textContent = "☼";
             darkModeBtn.setAttribute("aria-label", "Désactiver le mode sombre");
         }
+
+        document.querySelectorAll(".copy-email").forEach(btn => {
+            const wrap = btn.parentElement;
+            wrap.addEventListener("mouseenter", () => btn.classList.add("show"));
+            wrap.addEventListener("mouseleave", () => btn.classList.remove("show"));
+            btn.addEventListener("focus", () => btn.classList.add("show"));
+            btn.addEventListener("blur", () => btn.classList.remove("show"));
+            btn.addEventListener("click", () => {
+                navigator.clipboard.writeText(wrap.querySelector(".mail").textContent.trim()).then(() => {
+                    btn.textContent = "Copié !";
+                    setTimeout(() => btn.textContent = "Copier email", 1400);
+                });
+            });
+        });
 
         darkModeBtn.addEventListener("click", function () {
             document.body.classList.toggle("dark");
