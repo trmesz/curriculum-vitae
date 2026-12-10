@@ -236,7 +236,7 @@ document.querySelectorAll(".copy-email").forEach(btn=>{
   wrap.addEventListener("mouseleave",()=>btn.classList.remove("show"));
   btn.addEventListener("focus",()=>btn.classList.add("show"));
   btn.addEventListener("blur",()=>btn.classList.remove("show"));
-  btn.addEventListener("click",()=>{navigator.clipboard.writeText(wrap.querySelector(".mail").textContent.trim()).then(()=>{btn.textContent="Copié";setTimeout(()=>btn.textContent="Copier",1400)})});
+  btn.addEventListener("click",()=>{navigator.clipboard.writeText(wrap.querySelector(".mail").textContent.trim()).then(()=>{btn.textContent="Copié !";setTimeout(()=>btn.textContent="Copier email",1400)})});
 });
 </script>
 </body>
