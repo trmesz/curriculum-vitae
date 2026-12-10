@@ -117,19 +117,24 @@
             font-size: .7rem;
             font-weight: 500;
             color: var(--muted);
-            border: 0;
-            background: none;
+            border: 1px solid var(--muted);
+            background: rgba(255,255,255,.04);
             cursor: default;
-            padding: 0;
+            padding: .15rem .5rem;
             margin-left: .1rem;
+            border-radius: .25rem;
             opacity: 0;
-            transition: opacity .3s;
+            transition: opacity .3s, border-color .3s, background .3s;
         }
 
-        .copy-email.show,
-        .copy-email:hover {
+        .copy-email.show {
             opacity: 1;
             transition: opacity .5s;
+        }
+
+        .copy-email:hover {
+            transition: opacity .5s, border-color .3s;
+            border-color: var(--accent);
         }
 
 
@@ -715,7 +720,7 @@
             <div class="contact" aria-label="Coordonnées">
 			
 					<a href="tel:+33781992503">+33 7 81 99 25 03</a>
-					<a class="mail" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a><button class="copy-email" type="button">Copier email</button>
+					<a class="mail" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a><button class="copy-email" type="button">Copier e-mail</button>
 
             </div>
         </header>
@@ -947,7 +952,7 @@
             btn.addEventListener("click", () => {
                 navigator.clipboard.writeText(wrap.querySelector(".mail").textContent.trim()).then(() => {
                     btn.textContent = "Copié !";
-                    setTimeout(() => btn.textContent = "Copier email", 1400);
+                    setTimeout(() => btn.textContent = "Copier e-mail", 1400);
                 });
             });
         });

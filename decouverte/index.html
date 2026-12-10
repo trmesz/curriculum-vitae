@@ -144,9 +144,10 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 .mail{color:var(--ac2);font:600 clamp(1.5rem,5vw,3rem) var(--f);letter-spacing:-.02em;border-bottom:1px solid var(--ac)}
 .tel{color:var(--mut);font:500 clamp(1.1rem,3vw,1.7rem) var(--f)}
 .mail:hover{color:var(--ac)}
-.copy-email{font:500 .7rem var(--f);letter-spacing:.02em;color:var(--mut);border:0;background:none;cursor:default;padding:0;margin-left:.1rem;opacity:0;transition:opacity .3s}
-.copy-email.show,.copy-email:hover{opacity:1;transition:opacity .5s}
-.mail-wrap{display:flex;flex-direction:column;align-items:center;gap:.5rem;line-height:1.2}
+.copy-email{font:500 .7rem var(--f);letter-spacing:.02em;color:var(--mut);border:1px solid var(--mut);background:rgba(255,255,255,.04);cursor:default;padding:.15rem .5rem;margin-left:.1rem;border-radius:.25rem;opacity:0;transition:opacity .3s,border-color .3s,background .3s}
+.copy-email.show{opacity:1}
+.copy-email:hover{transition:opacity .5s,border-color .3s;border-color:var(--ac)}
+.mail-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem;line-height:1.2}
 .foot{margin-top:2.5rem;color:var(--mut);font-size:.85rem}
 .paper{display:inline-flex;align-items:center;gap:.4rem;margin-top:2.5rem;color:var(--mut);font:500 .95rem var(--f);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
 .paper:hover,.paper:focus-visible{color:var(--ac);text-decoration-color:currentColor}
@@ -236,7 +237,7 @@ document.querySelectorAll(".copy-email").forEach(btn=>{
   wrap.addEventListener("mouseleave",()=>btn.classList.remove("show"));
   btn.addEventListener("focus",()=>btn.classList.add("show"));
   btn.addEventListener("blur",()=>btn.classList.remove("show"));
-  btn.addEventListener("click",()=>{navigator.clipboard.writeText(wrap.querySelector(".mail").textContent.trim()).then(()=>{btn.textContent="Copié !";setTimeout(()=>btn.textContent="Copier email",1400)})});
+  btn.addEventListener("click",()=>{navigator.clipboard.writeText(wrap.querySelector(".mail").textContent.trim()).then(()=>{btn.textContent="Copié !";setTimeout(()=>btn.textContent="Copier e-mail",1400)})});
 });
 </script>
 </body>
