@@ -719,10 +719,20 @@
 			<h2>Contact</h2>
             <div class="contact" aria-label="Coordonnées">
 			
-					<a href="tel:+33781992503">+33 7 81 99 25 03</a>
-					<a class="mail" href="mailto:contact@meszaros.fr">contact@meszaros.fr</a><button class="copy-email" type="button">Copier e-mail</button>
+					<a class="tel"></a>
+					<a class="mail"></a><button class="copy-email" type="button">Copier e-mail</button>
+					<noscript>Activez JavaScript pour afficher les coordonnées.</noscript>
 
             </div>
+            <script>
+                (() => { // assemblés ici pour ne pas les offrir aux robots à spam
+                    const mail = document.querySelector(".contact .mail"), tel = document.querySelector(".contact .tel");
+                    mail.textContent = ["contact", "meszaros.fr"].join("@");
+                    mail.href = "mailto:" + mail.textContent;
+                    tel.textContent = ["+33", "7", "81", "99", "25", "03"].join(" ");
+                    tel.href = "tel:" + tel.textContent.replaceAll(" ", "");
+                })();
+            </script>
         </header>
 
         <main>
