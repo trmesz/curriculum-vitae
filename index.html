@@ -9,7 +9,7 @@
 
     <title>CV - Tristan Meszaros</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;750&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
 
@@ -528,27 +528,26 @@
         }
 
 
-        /* Return to the main site: same button as on crypto.meszaros.fr. */
+        /* Return to the main site: same shape as on crypto.meszaros.fr, in neutral colours. */
         .mz-back {
           position: fixed; z-index: 25;
           left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top));
-          display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
-          padding: 6px 14px 6px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap;
-          font-size: 13px; font-weight: 600; font-family: "Syne", system-ui, -apple-system, sans-serif; color: var(--ink);
-          background: linear-gradient(160deg, #efe7ff 0%, #ffffff 70%);
-          border: 1px solid var(--accent);
-          box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14), 0 8px 24px rgba(23, 32, 51, 0.14);
-          transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+          display: inline-flex; align-items: center; gap: 5px; min-height: 30px;
+          padding: 0 11px 0 9px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+          font-size: 11px; font-weight: 500; font-family: "Syne", system-ui, -apple-system, sans-serif; color: var(--ink);
+          background: #fff;
+          border: 1px solid #d5d9e0;
+          transition: border-color .15s ease, background .15s ease;
         }
-        .mz-back b { font-weight: 750; letter-spacing: 0.01em; color: var(--ink); }
-        .mz-back svg { flex: none; color: var(--accent); transition: transform .15s ease; }
-        .mz-back:hover { border-color: #6d28d9; background: linear-gradient(160deg, #e2d4ff 0%, #f8f5ff 70%); box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.22), 0 8px 24px rgba(23, 32, 51, 0.14); }
+        .mz-back::after { content: ""; position: absolute; inset: -8px; } /* touch area stays about 44px */
+        .mz-back b { font-weight: 500; letter-spacing: 0.01em; color: var(--ink); opacity: 0.68; transition: opacity .15s ease; }
+        .mz-back svg { flex: none; width: 12px; height: 12px; stroke-width: 2; color: var(--muted); transition: transform .15s ease; }
+        .mz-back:hover { border-color: #98a2b3; background: var(--soft); }
+        .mz-back:hover b { opacity: 0.9; }
         .mz-back:hover svg { transform: translateX(-3px); }
-        body.dark .mz-back { color: #ece9f5; background: linear-gradient(160deg, #1a1230 0%, #161224 70%); border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16), 0 8px 24px #000a; }
-        body.dark .mz-back b { color: #fff; }
-        body.dark .mz-back svg { color: #b69cff; }
-        body.dark .mz-back:hover { border-color: #b69cff; background: linear-gradient(160deg, #24184a 0%, #1d1730 70%); box-shadow: 0 0 0 4px rgba(182, 156, 255, 0.24), 0 8px 24px #000a; }
-        @media (prefers-reduced-motion: reduce) { .mz-back, .mz-back svg { transition: none; } .mz-back:hover svg { transform: none; } }
+        body.dark .mz-back { background: #1a1a1a; border-color: #3a3a3a; }
+        body.dark .mz-back:hover { border-color: #6b6b6b; background: #222; }
+        @media (prefers-reduced-motion: reduce) { .mz-back, .mz-back b, .mz-back svg { transition: none; } .mz-back:hover svg { transform: none; } }
 
         body.dark,
         body.dark .page {
@@ -684,7 +683,7 @@
         /* Phones: arrow only, and the name starts below the buttons. */
         @media screen and (max-width: 760px) {
             .mz-back {
-                width: 44px;
+                width: 30px;
                 padding: 0;
                 justify-content: center;
             }
