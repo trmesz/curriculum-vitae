@@ -664,16 +664,37 @@
 
         /* Mobile : boutons fixes opaques et alignés, titre dégagé, pied de page équilibré */
         @media (max-width: 760px) {
-            .mz-back {
-                top: calc(12px + env(safe-area-inset-top));
-            }
-
             .discover-link {
                 margin-top: 40px;
             }
 
             footer {
                 text-wrap: balance;
+            }
+        }
+
+        /* Narrower than the page plus its margins: the corner buttons scroll away instead of covering text. */
+        @media screen and (max-width: 1240px) {
+            .mz-back,
+            #darkModeBtn {
+                position: absolute;
+            }
+        }
+
+        /* Phones: arrow only, and the name starts below the buttons. */
+        @media screen and (max-width: 760px) {
+            .mz-back {
+                width: 44px;
+                padding: 0;
+                justify-content: center;
+            }
+
+            .mz-back b {
+                display: none;
+            }
+
+            header {
+                padding-top: 76px;
             }
         }
 
