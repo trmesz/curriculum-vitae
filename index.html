@@ -638,6 +638,15 @@
             color: #172033;
         }
 
+        /* Large screens: bigger button, there is room beside the page. */
+        @media screen and (min-width: 1241px) {
+            #darkModeBtn {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+        }
+
         /* Moon and sun share the same spot and cross-fade. */
         .mode-icon {
             grid-area: 1 / 1;
