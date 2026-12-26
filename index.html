@@ -412,7 +412,6 @@
             padding: 3px 6px;
         }
 
-        /* Keep the footer hidden only in print CSS; html2pdf needs it visible. */
         .pdf-mode footer {
             display: block !important;
         }
@@ -528,7 +527,6 @@
         }
 
 
-        /* Return to the main site: same shape as on crypto.meszaros.fr, in quieter colours. */
         .mz-back {
           position: fixed; z-index: 25;
           left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top));
@@ -540,7 +538,7 @@
           box-shadow: 0 2px 8px rgba(23, 32, 51, 0.08);
           transition: border-color .15s ease, background .15s ease;
         }
-        .mz-back::after { content: ""; position: absolute; inset: -4px; } /* touch area stays about 44px */
+        .mz-back::after { content: ""; position: absolute; inset: -4px; }
         .mz-back b { font-weight: 600; letter-spacing: 0.01em; }
         .mz-back svg { flex: none; width: 15px; height: 15px; stroke-width: 2.2; color: var(--accent); transition: transform .15s ease; }
         .mz-back:hover { border-color: var(--accent); background: #f8f5ff; }
@@ -605,7 +603,6 @@
                 inset 0 0 12px rgba(184, 139, 208, 0.03);
         }
 
-        /* Mode clair : flèche plus foncée pour rester visible */
         body:not(.dark) .back-button {
             color: #9a6bb5;
         }
@@ -638,7 +635,6 @@
             color: #172033;
         }
 
-        /* Large screens: bigger button, there is room beside the page. */
         @media screen and (min-width: 1241px) {
             #darkModeBtn {
                 width: 52px;
@@ -647,13 +643,11 @@
             }
         }
 
-        /* Same size as on the discovery CV, once the margin is wide enough to hold it. */
         @media screen and (min-width: 1400px) {
             .mz-back { min-height: 43px; gap: 8px; padding: 0 17px 0 14px; font-size: 15px; }
             .mz-back svg { width: 17px; height: 17px; }
         }
 
-        /* Moon and sun share the same spot and cross-fade. */
         .mode-icon {
             grid-area: 1 / 1;
             transition: opacity .25s ease, transform .25s ease;
@@ -672,7 +666,6 @@
             }
         }
 
-        /* Lien discret (visible par tous) vers la version découverte */
         .discover-link {
             display: block;
             width: max-content;
@@ -698,7 +691,6 @@
             display: none !important;
         }
 
-        /* Mobile : boutons fixes opaques et alignés, titre dégagé, pied de page équilibré */
         @media (max-width: 760px) {
             .discover-link {
                 margin-top: 40px;
@@ -709,7 +701,6 @@
             }
         }
 
-        /* Narrower than the page plus its margins: the corner buttons scroll away instead of covering text. */
         @media screen and (max-width: 1240px) {
             .mz-back,
             #darkModeBtn {
@@ -717,7 +708,6 @@
             }
         }
 
-        /* Phones: arrow only, and the name starts below the buttons. */
         @media screen and (max-width: 760px) {
             .mz-back {
                 width: 36px;
@@ -769,7 +759,7 @@
 
             </div>
             <script>
-                (() => { // assemblés ici pour ne pas les offrir aux robots à spam
+                (() => {
                     const mail = document.querySelector(".contact .mail"), tel = document.querySelector(".contact .tel");
                     mail.textContent = ["contact", "meszaros.fr"].join("@");
                     mail.href = "mailto:" + mail.textContent;

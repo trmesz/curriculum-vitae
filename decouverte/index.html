@@ -13,7 +13,6 @@
 html{background:var(--bg)}
 body{background:radial-gradient(circle at 50% 30%,#1b1325 0%,#0d0b10 45%,#08070a 100%) fixed;color:var(--fg);font:400 1.05rem/1.6 var(--b);overflow-x:hidden}
 #bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:50;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--ac),var(--ac2))}
-/* Corner buttons: same shape as the return button on crypto.meszaros.fr, in quieter colours. */
 .mz-back, .cv-paper {
   position: fixed; z-index: 25; top: calc(12px + env(safe-area-inset-top));
   display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
@@ -25,14 +24,13 @@ body{background:radial-gradient(circle at 50% 30%,#1b1325 0%,#0d0b10 45%,#08070a
 }
 .mz-back { left: calc(12px + env(safe-area-inset-left)); padding: 0 14px 0 11px; }
 .cv-paper { right: calc(12px + env(safe-area-inset-right)); padding: 0 14px; }
-.mz-back::after, .cv-paper::after { content: ""; position: absolute; inset: -4px; } /* touch area stays about 44px */
+.mz-back::after, .cv-paper::after { content: ""; position: absolute; inset: -4px; }
 .mz-back b, .cv-paper b { font-weight: 600; letter-spacing: 0.01em; }
 .mz-back svg { flex: none; width: 15px; height: 15px; stroke-width: 2.2; color: var(--ac); transition: transform .15s ease; }
 .mz-back:hover, .cv-paper:hover { border-color: var(--ac); background: #1f1828; }
 .mz-back:hover svg { transform: translateX(-3px); }
 @media (prefers-reduced-motion: reduce) { .mz-back, .mz-back svg, .cv-paper { transition: none; } .mz-back:hover svg { transform: none; } }
 
-/* Large screens: bigger corner buttons. */
 @media (min-width: 1241px) {
   .mz-back, .cv-paper { min-height: 43px; gap: 8px; font-size: 15px; }
   .mz-back { padding: 0 17px 0 14px; }
@@ -40,13 +38,11 @@ body{background:radial-gradient(circle at 50% 30%,#1b1325 0%,#0d0b10 45%,#08070a
   .mz-back svg { width: 17px; height: 17px; }
 }
 
-/* Narrower screens: the corner buttons scroll away instead of covering text. */
 @media (max-width: 1100px) {
   .mz-back, .cv-paper { position: absolute; }
 }
 
 @media (max-width: 640px) {
-  /* Phones: arrow only. */
   .mz-back { width: 36px; padding: 0; justify-content: center; }
   .mz-back b { display: none; }
 }
@@ -177,7 +173,7 @@ li{padding-left:1.1rem;border-left:1px solid rgba(184,139,208,.5)}
 <a class="tel r" style="--i:1"></a>
 <noscript>Activez JavaScript pour afficher les coordonnées.</noscript>
 <script>
-    (() => { // assemblés ici pour ne pas les offrir aux robots à spam
+    (() => {
         const mail = document.querySelector(".end .mail"), tel = document.querySelector(".end .tel");
         mail.textContent = ["contact", "meszaros.fr"].join("@");
         mail.href = "mailto:" + mail.textContent;
