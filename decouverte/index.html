@@ -32,6 +32,14 @@ body{background:radial-gradient(circle at 50% 30%,#1b1325 0%,#0d0b10 45%,#08070a
 .mz-back:hover svg { transform: translateX(-3px); }
 @media (prefers-reduced-motion: reduce) { .mz-back, .mz-back svg, .cv-paper { transition: none; } .mz-back:hover svg { transform: none; } }
 
+/* Large screens: bigger corner buttons. */
+@media (min-width: 1241px) {
+  .mz-back, .cv-paper { min-height: 50px; gap: 9px; font-size: 17px; }
+  .mz-back { padding: 0 20px 0 16px; }
+  .cv-paper { padding: 0 20px; }
+  .mz-back svg { width: 19px; height: 19px; }
+}
+
 /* Narrower screens: the corner buttons scroll away instead of covering text. */
 @media (max-width: 1100px) {
   .mz-back, .cv-paper { position: absolute; }
