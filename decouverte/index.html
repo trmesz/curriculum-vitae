@@ -13,25 +13,24 @@
 html{background:var(--bg)}
 body{background:radial-gradient(circle at 50% 30%,#1b1325 0%,#0d0b10 45%,#08070a 100%) fixed;color:var(--fg);font:400 1.05rem/1.6 var(--b);overflow-x:hidden}
 #bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:50;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--ac),var(--ac2))}
-/* Corner buttons: same shape as the return button on crypto.meszaros.fr, in neutral colours. */
+/* Corner buttons: same shape as the return button on crypto.meszaros.fr, in quieter colours. */
 .mz-back, .cv-paper {
   position: fixed; z-index: 25; top: calc(12px + env(safe-area-inset-top));
-  display: inline-flex; align-items: center; gap: 5px; min-height: 30px;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
   border-radius: 999px; text-decoration: none; white-space: nowrap;
-  font-size: 11px; font-weight: 500; font-family: "Syne", system-ui, -apple-system, sans-serif; color: #ddd6e2;
-  background: #131116;
-  border: 1px solid #322d38;
+  font-size: 13px; font-weight: 600; font-family: "Syne", system-ui, -apple-system, sans-serif; color: var(--fg);
+  background: #15111b;
+  border: 1px solid #66507a;
   transition: border-color .15s ease, background .15s ease;
 }
-.mz-back { left: calc(12px + env(safe-area-inset-left)); padding: 0 11px 0 9px; }
-.cv-paper { right: calc(12px + env(safe-area-inset-right)); padding: 0 11px; }
-.mz-back::after, .cv-paper::after { content: ""; position: absolute; inset: -8px; } /* touch area stays about 44px */
-.mz-back b, .cv-paper b { font-weight: 500; letter-spacing: 0.01em; opacity: 0.68; transition: opacity .15s ease; }
-.mz-back svg { flex: none; width: 12px; height: 12px; stroke-width: 2; color: var(--mut); transition: transform .15s ease; }
-.mz-back:hover, .cv-paper:hover { border-color: #5d5566; background: #1a171e; }
-.mz-back:hover b, .cv-paper:hover b { opacity: 0.9; }
+.mz-back { left: calc(12px + env(safe-area-inset-left)); padding: 0 14px 0 11px; }
+.cv-paper { right: calc(12px + env(safe-area-inset-right)); padding: 0 14px; }
+.mz-back::after, .cv-paper::after { content: ""; position: absolute; inset: -4px; } /* touch area stays about 44px */
+.mz-back b, .cv-paper b { font-weight: 600; letter-spacing: 0.01em; }
+.mz-back svg { flex: none; width: 15px; height: 15px; stroke-width: 2.2; color: var(--ac); transition: transform .15s ease; }
+.mz-back:hover, .cv-paper:hover { border-color: var(--ac); background: #1f1828; }
 .mz-back:hover svg { transform: translateX(-3px); }
-@media (prefers-reduced-motion: reduce) { .mz-back, .mz-back b, .mz-back svg, .cv-paper, .cv-paper b { transition: none; } .mz-back:hover svg { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mz-back, .mz-back svg, .cv-paper { transition: none; } .mz-back:hover svg { transform: none; } }
 
 /* Narrower screens: the corner buttons scroll away instead of covering text. */
 @media (max-width: 1100px) {
@@ -40,7 +39,7 @@ body{background:radial-gradient(circle at 50% 30%,#1b1325 0%,#0d0b10 45%,#08070a
 
 @media (max-width: 640px) {
   /* Phones: arrow only. */
-  .mz-back { width: 30px; padding: 0; justify-content: center; }
+  .mz-back { width: 36px; padding: 0; justify-content: center; }
   .mz-back b { display: none; }
 }
 
