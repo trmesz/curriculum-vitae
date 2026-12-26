@@ -9,7 +9,7 @@
 
     <title>CV - Tristan Meszaros</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;750&display=swap" rel="stylesheet">
 
     <style>
 
@@ -528,40 +528,27 @@
         }
 
 
+        /* Return to the main site: same button as on crypto.meszaros.fr. */
         .mz-back {
           position: fixed; z-index: 25;
           left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top));
           display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
-          padding: 6px 14px 6px 10px; border-radius: 999px; text-decoration: none;
-          font-size: 13px; font-weight: 600; font-family: "Syne", system-ui, -apple-system, sans-serif; color: #7c3aed;
-          background: rgba(124, 58, 237, 0.08); backdrop-filter: blur(6px);
-          box-shadow: 0 0 12px rgba(124, 58, 237, 0.1), inset 0 0 12px rgba(124, 58, 237, 0.03);
-          transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-          white-space: nowrap;
+          padding: 6px 14px 6px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+          font-size: 13px; font-weight: 600; font-family: "Syne", system-ui, -apple-system, sans-serif; color: var(--ink);
+          background: linear-gradient(160deg, #efe7ff 0%, #ffffff 70%);
+          border: 1px solid var(--accent);
+          box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14), 0 8px 24px rgba(23, 32, 51, 0.14);
+          transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
         }
-
-        .mz-back:hover {
-          transform: translateY(-2px);
-          background: rgba(124, 58, 237, 0.15);
-          box-shadow:
-            0 0 18px rgba(124, 58, 237, 0.2),
-            inset 0 0 12px rgba(124, 58, 237, 0.03);
-        }
-
-        body.dark .mz-back {
-          color: #e8d9f0;
-          background: rgba(184, 139, 208, 0.08);
-          box-shadow:
-            0 0 12px rgba(184, 139, 208, 0.12),
-            inset 0 0 12px rgba(184, 139, 208, 0.03);
-        }
-
-        body.dark .mz-back:hover {
-          background: rgba(184, 139, 208, 0.15);
-          box-shadow:
-            0 0 18px rgba(184, 139, 208, 0.16),
-            inset 0 0 12px rgba(184, 139, 208, 0.03);
-        }
+        .mz-back b { font-weight: 750; letter-spacing: 0.01em; color: var(--ink); }
+        .mz-back svg { flex: none; color: var(--accent); transition: transform .15s ease; }
+        .mz-back:hover { border-color: #6d28d9; background: linear-gradient(160deg, #e2d4ff 0%, #f8f5ff 70%); box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.22), 0 8px 24px rgba(23, 32, 51, 0.14); }
+        .mz-back:hover svg { transform: translateX(-3px); }
+        body.dark .mz-back { color: #ece9f5; background: linear-gradient(160deg, #1a1230 0%, #161224 70%); border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16), 0 8px 24px #000a; }
+        body.dark .mz-back b { color: #fff; }
+        body.dark .mz-back svg { color: #b69cff; }
+        body.dark .mz-back:hover { border-color: #b69cff; background: linear-gradient(160deg, #24184a 0%, #1d1730 70%); box-shadow: 0 0 0 4px rgba(182, 156, 255, 0.24), 0 8px 24px #000a; }
+        @media (prefers-reduced-motion: reduce) { .mz-back, .mz-back svg { transition: none; } .mz-back:hover svg { transform: none; } }
 
         body.dark,
         body.dark .page {
