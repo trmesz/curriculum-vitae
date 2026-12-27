@@ -453,7 +453,7 @@ const createWater = (width, height, cell) => {
 (() => {
   const EDGE = 60, HALO = 22, CLEAR = 4, BEHIND = 0.75, INK = "#e8d9f0", PEAK = 0.64, GLYPHS = ["_", ">", "o"], DIM = 0.26, BRIGHT = 0.75, SHADES = 10, STRIP = 24;
   const SUNX = -0.31, SUNY = -0.73, FLOOR = 0.02, PATCH = 0.12, GAIN = 2.6, SWELL = 0.2, TROUGH = 0.06, HAZE = 0.05, QUIET = 0.05, FOAM = 0.5, DAWN = 24, DUSK = 95, DRIFT = 0.5;
-  const DELAY = 720, ECHO = 0.6;
+  const DELAY = 640, ECHO = 0.6, SOFT = 0.4;
   const DROP = { reach: 110, life: 720, force: 0.9 }, PLUNGE = { reach: 200, life: 1000, force: 1.1 };
   const CLICKABLE = "a[href], button";
   const COVERS = "h1, .mz-back svg, .end.on :is(a, .copy), .copy-state:not([hidden]), .top.show";
@@ -611,7 +611,7 @@ const createWater = (width, height, cell) => {
     if (calm.matches) return;
     wake();
     const born = performance.now();
-    rings.push({ x, y, born, reach, life, force }, { x, y, born: born + DELAY, reach: reach * ECHO, life: life * ECHO, force });
+    rings.push({ x, y, born, reach, life, force }, { x, y, born: born + DELAY, reach: reach * ECHO, life: life * ECHO, force: force * SOFT });
   };
 
   const lift = () => {
