@@ -70,7 +70,7 @@ h1 span+span b{animation-delay:.15s}
 @keyframes up{from{transform:translateY(110%)}}
 @keyframes fade{from{opacity:0}}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.scroller{position:relative;height:calc(var(--span,595)*1vh + 30vh)}
+.scroller{position:relative;height:calc(var(--span,385)*1vh + 40vh)}
 .stop{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 body.hold{overflow:hidden}
 .stage{position:sticky;top:0;height:90vh;height:90svh;overflow:hidden}
@@ -168,9 +168,9 @@ li{padding-left:21px;border-left:1px solid rgba(184,139,208,.5)}
 <div class="cue r"></div></div></section>
 <div class="scroller"><div class="stage">
 <div class="frame"><div class="count"><span></span><i></i></div></div>
-<section id="xp" data-step="80"></section>
-<section id="profil" data-step="105">
-<div class="scene" data-t="Langues" data-step="90"><div class="in">
+<section id="xp"></section>
+<section id="profil">
+<div class="scene" data-t="Langues"><div class="in">
 <h2 class="r">Langues</h2>
 <div class="lang r" style="--i:1"><strong>Français</strong><div class="native">Langue maternelle</div></div>
 <div class="lang r" style="--i:2"><strong>Anglais<em>C2</em></strong><div class="meter" data-f="6"></div></div>
@@ -210,23 +210,28 @@ document.querySelectorAll(".meter").forEach(m=>{m.innerHTML=["A1","A2","B1","B2"
 if(top!==self)document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
 const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sc=[...document.querySelectorAll(".scroller")],hero=document.querySelector(".hero"),bar=document.getElementById("bar"),end=document.querySelector(".end"),fm=document.querySelector(".formation");
-const stepsOf=el=>[...el.querySelectorAll(".scene")].map(s=>+s.closest("[data-step]").dataset.step),sum=a=>a.reduce((t,x)=>t+x,0);
-sc.forEach(el=>{const steps=stepsOf(el);el.style.setProperty("--span",sum(steps));el.insertAdjacentHTML("beforeend",steps.map((_,k)=>`<i class="stop" style="top:${sum(steps.slice(0,k))}vh"></i>`).join(""))});
+const STEP=55,TAIL=40;
+sc.forEach(el=>{const S=[...el.querySelectorAll(".scene")];el.style.setProperty("--span",S.length*STEP);el.insertAdjacentHTML("beforeend",S.map((_,k)=>`<i class="stop" style="top:${k*STEP}vh"></i>`).join(""))});
 const E=.05,T=[[null,.14],[.14,.59],[.59,null]],ease=t=>t*t*(3-2*t);
 function ring(el,p){const R=innerWidth>900?70:32;el.querySelectorAll(".bub").forEach((b,k)=>{const [i,o]=T[k];let a=0;if(i!==null&&p<i+E)a=p<i?-120:-120*(1-ease((p-i)/E));else if(o!==null&&p>o-E)a=p>=o?120:120*ease((p-o+E)/E);const r=a*Math.PI/180,z=Math.cos(r);b.style.setProperty("--ry",-Math.sin(r)*R+"px");b.style.setProperty("--rs",.75+.25*z);b.style.setProperty("--ro",Math.max(0,Math.min(1,z/.4)));});}
-function upd(){const H=innerHeight,y=scrollY;bar.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-H)})`;hero.style.setProperty("--h",Math.min(1,y/(H*.7)));if(red)return;sc.forEach(el=>{const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(H*.35-r.top)/(r.height-H*.3)));const S=el.querySelectorAll(".scene"),steps=stepsOf(el);let i=0,into=p*sum(steps);while(i<S.length-1&&into>=steps[i])into-=steps[i++];const vis=r.top<H*.35&&r.bottom>H*.65;S.forEach((s,k)=>{s.classList.toggle("on",vis&&k===i);s.classList.toggle("past",k<i);s.style.setProperty("--lp",k===i?into/steps[i]:0)});el.style.setProperty("--p",p);el.classList.toggle("vis",vis);ring(el,p);el.querySelectorAll(".bub").forEach(b=>b.classList.toggle("hl",S[i]&&S[i].textContent.toLowerCase().includes(b.dataset.k)));const G=[...S[i].parentElement.children];el.querySelector(".count span").textContent=`${S[i].dataset.t}  ${String(G.indexOf(S[i])+1).padStart(2,"0")} / ${String(G.length).padStart(2,"0")}`;});}
+function upd(){const H=innerHeight,y=scrollY;bar.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-H)})`;hero.style.setProperty("--h",Math.min(1,y/(H*.7)));if(red)return;sc.forEach(el=>{const r=el.getBoundingClientRect(),S=el.querySelectorAll(".scene"),n=S.length,at=Math.min(n,Math.max(0,.5-r.top/r.height*(n+TAIL/STEP))),p=at/n,i=Math.min(n-1,Math.floor(at)),vis=r.top<H*STEP/200&&r.bottom>H*.65;S.forEach((s,k)=>{s.classList.toggle("on",vis&&k===i);s.classList.toggle("past",k<i);s.style.setProperty("--lp",k===i?at-i:0)});el.style.setProperty("--p",p);el.classList.toggle("vis",vis);ring(el,p);el.querySelectorAll(".bub").forEach(b=>b.classList.toggle("hl",S[i]&&S[i].textContent.toLowerCase().includes(b.dataset.k)));const G=[...S[i].parentElement.children];el.querySelector(".count span").textContent=`${S[i].dataset.t}  ${String(G.indexOf(S[i])+1).padStart(2,"0")} / ${String(G.length).padStart(2,"0")}`;});}
 if(red)document.querySelectorAll(".scene,.formation,.end").forEach(s=>s.classList.add("on"));else{const mk=t=>new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("on",x.isIntersecting)),{threshold:t});mk(.5).observe(end);setTimeout(()=>mk(.15).observe(fm),1300)}
 const topBtn=document.getElementById("top");
 new IntersectionObserver(e=>e.forEach(x=>topBtn.classList.toggle("show",x.isIntersecting)),{threshold:.15}).observe(end);
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:red?"auto":"smooth"}));
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
 if(!red){
-  const HOLD=450,QUIET=250,SPAN=150,FAINT=24,FADING=.92,STEADY=3,NOTCH=50,GLIDE=70,SHORT=640;
+  const HOLD=350,COAST=200,EFFORT=300,BOOST=2.5,QUIET=250,SPAN=150,FAINT=24,FADING=.92,STEADY=3,NOTCH=40,GLIDE=70,SHORT=640;
   const marks=[...document.querySelectorAll(".stop")];
-  let pushes=[],last=0,way=0,held=false,release=0,firm=0,goal=0,place=0,frame=0,shown=0;
+  let pushes=[],last=0,way=0,held=false,release=0,firm=0,goal=0,origin=0,place=0,frame=0,shown=0;
   const edge=()=>document.documentElement.scrollHeight-innerHeight;
   const stopsNow=()=>[0,...innerHeight<=SHORT?[scrollY+fm.getBoundingClientRect().bottom-innerHeight]:[],...marks.map(m=>scrollY+m.getBoundingClientRect().top),edge()].filter(y=>y>=0).sort((a,b)=>a-b);
   const stopAfter=(y,down)=>down?stopsNow().find(s=>s>y+1):stopsNow().findLast(s=>s<y-1);
+  const nextBlock=(y,down,origin)=>{
+    const near=innerHeight*STEP/200,ahead=stopsNow().filter(s=>down?s>y+1:s<y-1);
+    if(!down)ahead.reverse();
+    return ahead.find(s=>Math.abs(s-origin)>near)??ahead.at(-1);
+  };
   const halt=()=>{cancelAnimationFrame(frame);frame=0;held=false};
   const glide=now=>{
     place+=(goal-place)*(1-Math.exp(-Math.max(0,now-shown)/GLIDE));
@@ -235,34 +240,40 @@ if(!red){
     scrollTo({top:place,behavior:"instant"});
     frame=place===goal?0:requestAnimationFrame(glide);
   };
-  const travel=(from,to)=>pushes.reduce((t,p)=>last-p.at>=from&&last-p.at<to?t+p.size:t,0);
+  const sizes=(from,to)=>pushes.filter(p=>last-p.at>=from&&last-p.at<to).map(p=>p.size);
+  const travel=a=>a.reduce((t,x)=>t+x,0);
+  const median=a=>[...a].sort((x,y)=>x-y)[a.length>>1]??0;
   const notched=()=>pushes.slice(-3).every(p=>p.size>=NOTCH&&p.size===pushes.at(-1).size);
   const pushing=()=>{
-    const recent=travel(0,SPAN);
-    firm=recent>=Math.max(FAINT,travel(SPAN*2,SPAN*3)*FADING)?firm+1:0;
-    return notched()||firm>=STEADY;
+    const recent=sizes(0,SPAN),earlier=sizes(SPAN*2,SPAN*3);
+    const steady=[travel,median].every(measure=>measure(recent)>=measure(earlier)*FADING);
+    firm=steady&&travel(recent)>=FAINT?firm+1:0;
+    return notched()||last>=release+COAST&&firm>=STEADY;
   };
   addEventListener("wheel",e=>{
     if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     const now=e.timeStamp,turn=Math.sign(e.deltaY)!==way;
-    if(turn||now-last>QUIET){pushes=[];held=false}
+    const fresh=turn||now-last>QUIET;
+    if(fresh){pushes=[];held=false}
     way=Math.sign(e.deltaY);
     last=now;
     pushes=[...pushes.filter(p=>now-p.at<SPAN*3),{at:now,size:Math.abs(e.deltaY)}];
     if(!frame)goal=place=scrollY;
-    const stop=stopAfter(goal,way>0);
     if(held&&(now<release||!pushing()))return e.preventDefault();
+    if(fresh||held)origin=goal;
     held=false;
+    const stop=nextBlock(goal,way>0,origin);
     if(stop===undefined)return;
     e.preventDefault();
-    const wish=goal+e.deltaY;
-    held=way>0?wish>=stop:wish<=stop;
+    const leg=Math.abs(stopAfter(goal,way>0)-(stopAfter(goal+way*2,way<0)??goal));
+    const wish=goal+e.deltaY*Math.min(BOOST,Math.max(1,leg/EFFORT));
+    held=way>0?wish>=stop-1:wish<=stop+1;
     goal=held?stop:wish;
     if(held){release=now+HOLD;firm=0}
     if(!frame){shown=performance.now();frame=requestAnimationFrame(glide)}
   },{passive:false});
   ["pointerdown","keydown"].forEach(type=>addEventListener(type,halt));
-  let touching=false,drifting=false,before=0,pinned=null,timer=0;
+  let touching=false,drifting=false,start=0,before=0,pinned=null,timer=0;
   const free=()=>{clearTimeout(timer);pinned=null;drifting=false;document.body.classList.remove("hold")};
   const pin=stop=>{
     pinned=stop;
@@ -270,15 +281,15 @@ if(!red){
     document.body.classList.add("hold");
     timer=setTimeout(free,HOLD);
   };
-  addEventListener("touchstart",()=>{free();touching=true;before=scrollY},{passive:true});
+  addEventListener("touchstart",()=>{free();touching=true;start=before=scrollY},{passive:true});
   addEventListener("touchmove",()=>{before=scrollY},{passive:true});
   ["touchend","touchcancel"].forEach(type=>addEventListener(type,e=>{touching=e.touches.length>0;drifting=!touching},{passive:true}));
   ["click","keydown","wheel"].forEach(type=>addEventListener(type,free,{passive:true}));
   addEventListener("scroll",()=>{
     const y=scrollY;
     if(drifting&&y!==before){
-      const down=y>before,stop=stopAfter(before,down);
-      if(stop!==undefined&&(down?y>=stop-1:y<=stop+1))pin(stop);
+      const down=y>before,stop=nextBlock(start,down,start),passed=down?before>stop+1:before<stop-1;
+      if(stop!==undefined&&(down?y>=stop-1:y<=stop+1))pin(passed?stopsNow().reduce((a,b)=>Math.abs(b-before)<Math.abs(a-before)?b:a):stop);
     }
     if(pinned!==null&&Math.abs(y-pinned)>1)scrollTo({top:pinned,behavior:"instant"});
     if(!touching)before=y;
