@@ -52,14 +52,15 @@ function readRuns(element) {
 function readCv(page) {
     const all = (selector, root = page) => [...root.querySelectorAll(selector)];
     const text = (selector, root = page) => cleanText(root.querySelector(selector));
+    const phone = text(".tel");
     const [education, languages, interests] = all("aside section");
 
     return {
         name: text("h1"),
         intro: text(".intro"),
         contactTitle: text("header h2"),
-        phone: text(".tel"),
-        phoneUrl: page.querySelector(".tel").href,
+        phone,
+        phoneUrl: `tel:${phone.replaceAll(" ", "")}`,
         mail: text(".mail"),
         jobsTitle: text(".content h2"),
         jobs: all(".job").map(job => ({

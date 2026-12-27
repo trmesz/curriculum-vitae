@@ -5,6 +5,7 @@
 	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23121212'/%3E%3Cpath fill='%23b88bd0' d='M11 35.19H42.22V40.27H11ZM23.59 39.63H29.68V64.81H23.59ZM68.77 61.79H65.88L82.91 35.19H89V64.81H82.91V43.29L84.38 43.71L70.78 64.81H63.96L50.37 43.8L51.83 43.39V64.81H45.74V35.19H51.83Z'/%3E%3C/svg%3E">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
     <meta name="description" content="CV en ligne et à jour de Tristan Meszaros">
 
     <title>CV - Tristan Meszaros</title>
@@ -42,7 +43,7 @@
 
         .page {
             width: min(100%, 1000px);
-            margin: 36px auto;
+            margin: 34px auto;
             background: var(--white);
             box-shadow: 0 18px 50px rgba(23, 32, 51, 0.1);
         }
@@ -70,7 +71,7 @@
 
 
         header {
-            padding: 48px 54px 38px;
+            padding: 55px 55px 34px;
             border-bottom: 1px solid var(--line);
         }
 
@@ -83,7 +84,7 @@
 
         .intro {
             max-width: 680px;
-            margin: 0 0 22px;
+            margin: 0 0 21px;
             color: var(--muted);
             font-size: 1.05rem;
         }
@@ -91,32 +92,24 @@
         .contact {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 22px;
+            gap: 13px 55px;
             color: var(--ink);
             font-size: 0.95rem;
         }
 
-        @media (max-width: 350px) {
+        @media (max-width: 430px) {
             .contact {
                 flex-direction: column;
                 align-items: flex-start;
             }
         }
 
-        .contact a {
-            text-decoration: none;
-        }
-
-        .contact a:hover {
-            color: var(--accent);
-        }
-
-        .mail-wrap {
+        .copy-wrap {
             position: relative;
             display: inline-flex;
         }
 
-        .mail {
+        .copy {
             padding: 0;
             border: 0;
             background: none;
@@ -126,7 +119,7 @@
             user-select: text;
         }
 
-        .mail:hover {
+        .copy:hover {
             color: var(--accent);
         }
 
@@ -134,7 +127,7 @@
             position: absolute;
             top: 50%;
             left: 100%;
-            margin-left: 6px;
+            margin-left: 8px;
             color: var(--muted);
             font-size: 0.7rem;
             white-space: nowrap;
@@ -162,22 +155,22 @@
         }
 
         .content {
-            padding: 38px 54px 54px;
+            padding: 34px 55px 55px;
         }
 
         aside {
-            padding: 38px 34px 54px;
+            padding: 34px 34px 55px;
             background: var(--soft);
             border-left: 1px solid var(--line);
         }
 
 
         section + section {
-            margin-top: 40px;
+            margin-top: 55px;
         }
 
         h2 {
-            margin: 0 0 22px;
+            margin: 0 0 21px;
             color: var(--accent);
             font-size: 0.82rem;
             text-transform: uppercase;
@@ -187,12 +180,12 @@
 
         .job {
             position: relative;
-            padding-left: 22px;
+            padding-left: 21px;
             border-left: 2px solid var(--line);
         }
 
         .job + .job {
-            margin-top: 28px;
+            margin-top: 34px;
         }
 
         .job::before {
@@ -212,14 +205,14 @@
         }
 
         .meta {
-            margin: 3px 0 10px;
+            margin: 3px 0 8px;
             color: var(--muted);
             font-size: 0.9rem;
         }
 
         ul {
             margin: 0;
-            padding-left: 18px;
+            padding-left: 21px;
         }
 
         li + li {
@@ -244,8 +237,8 @@
         .language {
             display: flex;
             justify-content: space-between;
-            gap: 12px;
-            padding: 9px 0;
+            gap: 13px;
+            padding: 8px 0;
             border-bottom: 1px solid var(--line);
         }
 
@@ -266,7 +259,7 @@
         }
 
         .tag {
-            padding: 6px 10px;
+            padding: 5px 13px;
             border: 1px solid var(--line);
             border-radius: 999px;
             background: var(--white);
@@ -277,8 +270,8 @@
         .download-btn {
             display: block;
             width: max-content;
-            margin: 28px auto 0;
-            padding: 11px 18px;
+            margin: 34px auto 0;
+            padding: 13px 21px;
             border-radius: 9px;
             background: var(--accent);
             color: var(--white) !important;
@@ -295,7 +288,7 @@
 
   
         footer {
-            padding: 18px 54px;
+            padding: 21px 55px;
             border-top: 1px solid var(--line);
             color: var(--muted);
             font-size: 0.8rem;
@@ -310,7 +303,7 @@
             }
 
             header {
-                padding: 34px 26px 28px;
+                padding: 34px 21px;
             }
 
             main {
@@ -318,24 +311,24 @@
             }
 
             .content {
-                padding: 32px 26px 42px;
+                padding: 34px 21px;
             }
 
             aside {
-                padding: 32px 26px 42px;
+                padding: 34px 21px;
                 border-top: 1px solid var(--line);
                 border-left: 0;
             }
 
             footer {
-                padding: 16px 26px;
+                padding: 13px 21px;
             }
         }
 
         @media print {
             @page {
                 size: A4;
-                margin: 7mm;
+                margin: 8mm;
             }
 
             body {
@@ -349,15 +342,15 @@
             }
 
             header {
-                padding: 18px 26px 14px;
+                padding: 21px 21px 13px;
             }
 
             .content {
-                padding: 18px 26px 24px;
+                padding: 21px;
             }
 
             aside {
-                padding: 18px 18px 24px;
+                padding: 21px;
             }
 
             body {
@@ -371,17 +364,17 @@
 
             .intro {
                 font-size: 0.88rem;
-                margin-bottom: 12px;
+                margin-bottom: 13px;
             }
 
             .contact {
                 font-size: 0.8rem;
-                gap: 6px 14px;
+                gap: 5px 13px;
             }
 
             h2 {
                 font-size: 0.68rem;
-                margin-bottom: 10px;
+                margin-bottom: 8px;
             }
 
             .job h3 {
@@ -390,7 +383,7 @@
 
             .meta {
                 font-size: 0.76rem;
-                margin: 2px 0 6px;
+                margin: 2px 0 5px;
             }
 
             li + li {
@@ -398,7 +391,7 @@
             }
 
             .side-block + .side-block {
-                margin-top: 16px;
+                margin-top: 13px;
             }
 
             .language {
@@ -406,7 +399,7 @@
             }
 
             .tag {
-                padding: 4px 7px;
+                padding: 5px 8px;
                 font-size: 0.72rem;
             }
 
@@ -430,20 +423,20 @@
             }
 
             section + section {
-                margin-top: 18px;
+                margin-top: 21px;
             }
 
             .job + .job {
-                margin-top: 12px;
+                margin-top: 13px;
             }
         }
 
 
         .mz-back {
           position: fixed; z-index: 25;
-          left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top));
-          display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
-          padding: 0 14px 0 11px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+          left: calc(13px + env(safe-area-inset-left)); top: calc(13px + env(safe-area-inset-top));
+          display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+          padding: 0 13px; border-radius: 999px; text-decoration: none; white-space: nowrap;
           font-size: 13px; font-weight: 600; font-family: "Syne", system-ui, -apple-system, sans-serif; color: var(--ink);
           background: #fff;
           border: 1px solid #b9a5e3;
@@ -487,10 +480,10 @@
 
         .back-button {
             position: fixed;
-            top: 20px;
-            left: 20px;
+            top: 21px;
+            left: 21px;
             z-index: 1000;
-            padding: 10px 18px;
+            padding: 8px 21px;
             color: #e8d9f0;
             text-decoration: none;
             font-size: 0.95rem;
@@ -523,8 +516,8 @@
             display: grid;
             place-items: center;
             position: fixed;
-            top: 20px;
-            right: 20px;
+            top: 21px;
+            right: 21px;
             width: 45px;
             height: 45px;
             border: none;
@@ -556,7 +549,7 @@
         }
 
         @media screen and (min-width: 1400px) {
-            .mz-back { min-height: 43px; gap: 8px; padding: 0 17px 0 14px; font-size: 15px; }
+            .mz-back { min-height: 43px; gap: 8px; padding: 0 21px 0 13px; font-size: 15px; }
             .mz-back svg { width: 17px; height: 17px; }
         }
 
@@ -582,7 +575,7 @@
             display: block;
             width: max-content;
             max-width: 100%;
-            margin: 14px auto 0;
+            margin: 13px auto 0;
             color: var(--muted);
             font-size: 0.78rem;
             text-decoration: none;
@@ -601,7 +594,7 @@
 
         @media (max-width: 760px) {
             .discover-link {
-                margin-top: 40px;
+                margin-top: 34px;
             }
 
             footer {
@@ -628,7 +621,7 @@
             }
 
             header {
-                padding-top: 76px;
+                padding-top: 89px;
             }
         }
 
@@ -661,8 +654,8 @@
 			<h2>Contact</h2>
             <div class="contact" aria-label="Coordonnées">
 			
-					<a class="tel"></a>
-					<div class="mail-wrap"><button class="mail" type="button" title="Copier l'adresse e-mail"></button><span class="copy-status" role="status"><span class="copy-state" hidden>Copié&nbsp;!</span></span></div>
+					<div class="copy-wrap"><button class="copy tel" type="button" title="Copier le numéro de téléphone"></button><span class="copy-status" role="status"><span class="copy-state" hidden>Copié&nbsp;!</span></span></div>
+					<div class="copy-wrap"><button class="copy mail" type="button" title="Copier l'adresse e-mail"></button><span class="copy-status" role="status"><span class="copy-state" hidden>Copié&nbsp;!</span></span></div>
 					<noscript>Activez JavaScript pour afficher les coordonnées.</noscript>
 
             </div>
@@ -671,7 +664,6 @@
                     const mail = document.querySelector(".contact .mail"), tel = document.querySelector(".contact .tel");
                     mail.textContent = ["contact", "meszaros.fr"].join("@");
                     tel.textContent = ["+33", "7", "81", "99", "25", "03"].join(" ");
-                    tel.href = "tel:" + tel.textContent.replaceAll(" ", "");
                 })();
             </script>
         </header>
@@ -852,19 +844,21 @@
             darkModeBtn.setAttribute("aria-label", "Désactiver le mode sombre");
         }
 
-        const mail = document.querySelector(".mail"), copyState = document.querySelector(".copy-state");
-        copyState.addEventListener("animationend", () => { copyState.hidden = true; });
-        mail.addEventListener("click", async () => {
-            copyState.hidden = true;
-            try {
-                await navigator.clipboard.writeText(mail.textContent);
-            } catch {
-                getSelection().selectAllChildren(mail);
-                return;
-            }
-            void copyState.offsetWidth;
-            copyState.hidden = false;
-        });
+        for (const copyWrap of document.querySelectorAll(".copy-wrap")) {
+            const copyButton = copyWrap.querySelector(".copy"), copyState = copyWrap.querySelector(".copy-state");
+            copyState.addEventListener("animationend", () => { copyState.hidden = true; });
+            copyButton.addEventListener("click", async () => {
+                copyState.hidden = true;
+                try {
+                    await navigator.clipboard.writeText(copyButton.textContent);
+                } catch {
+                    getSelection().selectAllChildren(copyButton);
+                    return;
+                }
+                void copyState.offsetWidth;
+                copyState.hidden = false;
+            });
+        }
 
         darkModeBtn.addEventListener("click", function () {
             document.body.classList.toggle("dark");
