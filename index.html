@@ -332,112 +332,6 @@
             }
         }
 
-        .pdf-mode {
-            width: 794px;
-            margin: 0;
-            box-shadow: none;
-        }
-
-        .pdf-mode header {
-            padding: 20px 28px 16px;
-        }
-
-        .pdf-mode h1 {
-            font-size: 2.2rem;
-            margin-bottom: 6px;
-        }
-
-        .pdf-mode .intro {
-            font-size: 0.82rem;
-            margin-bottom: 10px;
-            line-height: 1.35;
-        }
-
-        .pdf-mode .contact {
-            font-size: 0.76rem;
-            gap: 5px 14px;
-        }
-
-        .pdf-mode main {
-            min-height: 0;
-        }
-
-        .pdf-mode .content {
-            padding: 18px 28px 22px;
-        }
-
-        .pdf-mode aside {
-            padding: 18px 18px 22px;
-        }
-
-        .pdf-mode section + section {
-            margin-top: 18px;
-        }
-
-        .pdf-mode h2 {
-            font-size: 0.66rem;
-            margin-bottom: 10px;
-        }
-
-        .pdf-mode .job {
-            padding-left: 17px;
-        }
-
-        .pdf-mode .job + .job {
-            margin-top: 12px;
-        }
-
-        .pdf-mode .job::before {
-            top: 5px;
-            width: 7px;
-            height: 7px;
-            left: -4.5px;
-        }
-
-        .pdf-mode .job h3 {
-            font-size: 0.9rem;
-        }
-
-        .pdf-mode .meta {
-            font-size: 0.74rem;
-            margin: 2px 0 5px;
-        }
-
-        .pdf-mode ul {
-            font-size: 0.76rem;
-            line-height: 1.3;
-        }
-
-        .pdf-mode li + li {
-            margin-top: 2px;
-        }
-
-        .pdf-mode .side-block + .side-block {
-            margin-top: 15px;
-        }
-
-        .pdf-mode .education-item,
-        .pdf-mode .language,
-        .pdf-mode .tag {
-            font-size: 0.74rem;
-        }
-
-        .pdf-mode .language {
-            padding: 4px 0;
-        }
-
-        .pdf-mode .tag {
-            padding: 3px 6px;
-        }
-
-        .pdf-mode footer {
-            display: block !important;
-        }
-
-        .pdf-mode .download-btn {
-            display: none !important;
-        }
-
         @media print {
             @page {
                 size: A4;
@@ -705,10 +599,6 @@
             outline: none;
         }
 
-        .pdf-mode .discover-link {
-            display: none !important;
-        }
-
         @media (max-width: 760px) {
             .discover-link {
                 margin-top: 40px;
@@ -933,64 +823,23 @@
 
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" integrity="sha512-plOdviVmws4Y3JAvbnpfKb2hVxKM1lCwsi3vmElYRj+tiDLffZ4FVUj5a8vyKJ9pIgl8JCAHEJ4D1iUKBecswg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
         document.getElementById("download-pdf").addEventListener("click", async function (event) {
             event.preventDefault();
 
             const button = this;
-            const page = document.querySelector(".page");
-            const wasDark = document.body.classList.contains("dark");
 
             button.textContent = "Génération du PDF…";
             button.style.pointerEvents = "none";
 
-            document.body.classList.remove("dark");
-            page.classList.add("pdf-mode");
-            page.style.animation = "none";
-            page.style.transform = "none";
-            page.style.opacity = "1";
-
-            const options = {
-                margin: 0,
-                filename: "CV_Tristan_Meszaros.pdf",
-                image: {
-                    type: "jpeg",
-                    quality: 1
-                },
-                html2canvas: {
-                    scale: 2,
-                    useCORS: true,
-                    allowTaint: true,
-                    backgroundColor: "#ffffff",
-                    scrollX: 0,
-                    scrollY: 0
-                },
-                jsPDF: {
-                    unit: "mm",
-                    format: "a4",
-                    orientation: "portrait"
-                },
-                pagebreak: {
-                    mode: ["css", "legacy"]
-                }
-            };
-
             try {
-                await html2pdf().set(options).from(page).save();
+                const { downloadCvPdf } = await import("./cv-pdf.js");
+                await downloadCvPdf(document.querySelector(".page"), "CV_Tristan_Meszaros.pdf");
             } catch (error) {
                 console.error("Erreur lors de la génération du PDF :", error);
                 alert("Impossible de générer le PDF. Réessayez.");
             } finally {
-                page.classList.remove("pdf-mode");
-                page.style.animation = "";
-                page.style.transform = "";
-                page.style.opacity = "";
-
-                if (wasDark) {
-                    document.body.classList.add("dark");
-                }
-
                 button.textContent = "Télécharger le CV en PDF";
                 button.style.pointerEvents = "auto";
             }
