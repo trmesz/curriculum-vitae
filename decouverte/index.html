@@ -302,12 +302,12 @@ const createWater = (width, height, cell) => {
 };
 
 (() => {
-  const EDGE = 60, HALO = 22, CLEAR = 4, BEHIND = 0.75, UNDERTEXT = 0.35, INK = "#f4eeff", GLYPHS = ["_", ">", "o"], DIM = 0.2, BRIGHT = 0.5, SHADES = 10, STRIP = 24;
+  const EDGE = 60, HALO = 22, CLEAR = 4, BEHIND = 0.75, INK = "#f4eeff", GLYPHS = ["_", ">", "o"], DIM = 0.2, BRIGHT = 0.5, SHADES = 10, STRIP = 24;
   const SUNX = -0.31, SUNY = -0.73, FLOOR = 0.06, GAIN = 1.8, SWELL = 0.2, TROUGH = 0.22, HAZE = 0.2, QUIET = 0.05, DAWN = 14, DUSK = 45;
   const DROP = { reach: 140, life: 520, force: 1.1 }, PLUNGE = { reach: 320, life: 900, force: 1.7 };
   const CLICKABLE = "a[href], button";
   const COVERS = "h1, .mz-back, .cv-paper, .end.on a, .copy-email.show, .top.show";
-  const TEXTS = ".hero p, .formation.on :is(h2, .card > *), .scene.on :is(h2, .when, .org, li, strong, em, .native, .meter span, .w), .count > *, .end.on a, .copy-email.show, .end.on .foot";
+  const TEXTS = ".hero p, .formation.on :is(h2, .card > *), .scene.on :is(h2, .when, .org, li, strong, em, .native, .meter span, .w), .count > *, .end.on .foot";
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const canvas = document.querySelector(".wave"), strips = document.createElement("canvas");
   const context = canvas.getContext("2d"), pen = strips.getContext("2d");
@@ -347,12 +347,12 @@ const createWater = (width, height, cell) => {
     return [...range.getClientRects()];
   };
 
-  const spare = ({ left, top, right, bottom }, floor) => {
+  const spare = ({ left, top, right, bottom }) => {
     const { cell: { w, h }, cols, rows, margin } = water;
     const toX = Math.min(cols - margin - 1, Math.floor((right + HALO) / w) + margin), toY = Math.min(rows - margin - 1, Math.floor((bottom + HALO) / h) + margin);
     for (let j = Math.max(margin, Math.floor((top - HALO) / h) + margin); j <= toY; j++) for (let i = Math.max(margin, Math.floor((left - HALO) / w) + margin); i <= toX; i++) {
       const x = (i - margin) * w, y = (j - margin) * h, gap = Math.hypot(Math.max(0, left - x - w, x - right), Math.max(0, top - y - h, y - bottom));
-      veil[j * cols + i] = Math.min(veil[j * cols + i], Math.max(floor, (gap - CLEAR) / (HALO - CLEAR)));
+      veil[j * cols + i] = Math.min(veil[j * cols + i], Math.max(BEHIND, (gap - CLEAR) / (HALO - CLEAR)));
     }
   };
 
@@ -378,8 +378,8 @@ const createWater = (width, height, cell) => {
     const { view, swell, cols, rows, size, margin } = water;
     water.look(back);
     veil.set(rim);
-    document.querySelectorAll(COVERS).forEach(cover => spare(cover.getBoundingClientRect(), BEHIND));
-    document.querySelectorAll(TEXTS).forEach(text => linesOf(text).forEach(line => spare(line, UNDERTEXT)));
+    document.querySelectorAll(COVERS).forEach(cover => spare(cover.getBoundingClientRect()));
+    document.querySelectorAll(TEXTS).forEach(text => linesOf(text).forEach(spare));
     context.clearRect(0, 0, canvas.width, canvas.height);
     for (let j = margin; j < rows - margin; j++) for (let i = margin, first = i, row = -1; i <= cols - margin; i++) {
       const k = j * cols + i, crest = view[k] - swell[k] * SWELL;
