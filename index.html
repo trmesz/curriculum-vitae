@@ -104,37 +104,47 @@
             color: var(--accent);
         }
 
+        .mail-wrap {
+            position: relative;
+            display: inline-flex;
+        }
+
         .mail {
+            padding: 0;
+            border: 0;
+            background: none;
             color: var(--ink);
-            text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+            user-select: text;
         }
 
         .mail:hover {
             color: var(--accent);
         }
 
-        .copy-email {
-            font-size: .7rem;
-            font-weight: 500;
+        .copy-status {
+            position: absolute;
+            top: 100%;
+            left: 50%;
             color: var(--muted);
-            border: 1px solid var(--muted);
-            background: rgba(255,255,255,.04);
-            cursor: default;
-            padding: .15rem .5rem;
-            margin-left: .1rem;
-            border-radius: .25rem;
-            opacity: 0;
-            transition: opacity .3s, border-color .3s, background .3s;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            pointer-events: none;
+            transform: translateX(-50%);
         }
 
-        .copy-email.show {
-            opacity: 1;
-            transition: opacity .5s;
+        .copy-state {
+            animation: copied 1.6s ease both;
         }
 
-        .copy-email:hover {
-            transition: opacity .5s, border-color .3s;
-            border-color: var(--accent);
+        .copy-state[hidden] {
+            display: none;
+        }
+
+        @keyframes copied {
+            0%, 100% { opacity: 0; }
+            20%, 75% { opacity: 1; }
         }
 
 
@@ -754,7 +764,7 @@
             <div class="contact" aria-label="Coordonnées">
 			
 					<a class="tel"></a>
-					<a class="mail"></a><button class="copy-email" type="button">Copier e-mail</button>
+					<div class="mail-wrap"><button class="mail" type="button" title="Copier l'adresse e-mail"></button><span class="copy-status" role="status"><span class="copy-state" hidden>Copié&nbsp;!</span></span></div>
 					<noscript>Activez JavaScript pour afficher les coordonnées.</noscript>
 
             </div>
@@ -762,7 +772,6 @@
                 (() => {
                     const mail = document.querySelector(".contact .mail"), tel = document.querySelector(".contact .tel");
                     mail.textContent = ["contact", "meszaros.fr"].join("@");
-                    mail.href = "mailto:" + mail.textContent;
                     tel.textContent = ["+33", "7", "81", "99", "25", "03"].join(" ");
                     tel.href = "tel:" + tel.textContent.replaceAll(" ", "");
                 })();
@@ -986,18 +995,18 @@
             darkModeBtn.setAttribute("aria-label", "Désactiver le mode sombre");
         }
 
-        document.querySelectorAll(".copy-email").forEach(btn => {
-            const wrap = btn.parentElement;
-            wrap.addEventListener("mouseenter", () => btn.classList.add("show"));
-            wrap.addEventListener("mouseleave", () => btn.classList.remove("show"));
-            btn.addEventListener("focus", () => btn.classList.add("show"));
-            btn.addEventListener("blur", () => btn.classList.remove("show"));
-            btn.addEventListener("click", () => {
-                navigator.clipboard.writeText(wrap.querySelector(".mail").textContent.trim()).then(() => {
-                    btn.textContent = "Copié !";
-                    setTimeout(() => btn.textContent = "Copier e-mail", 1400);
-                });
-            });
+        const mail = document.querySelector(".mail"), copyState = document.querySelector(".copy-state");
+        copyState.addEventListener("animationend", () => { copyState.hidden = true; });
+        mail.addEventListener("click", async () => {
+            copyState.hidden = true;
+            try {
+                await navigator.clipboard.writeText(mail.textContent);
+            } catch {
+                getSelection().selectAllChildren(mail);
+                return;
+            }
+            void copyState.offsetWidth;
+            copyState.hidden = false;
         });
 
         darkModeBtn.addEventListener("click", function () {
